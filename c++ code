@@ -1,0 +1,48 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int n;
+    string nama[100];
+    int harga[100], jumlah[100], subtotal[100];
+    int total = 0, bayar, kembalian;
+
+    cout << "Jumlah jenis barang: ";
+    cin >> n;
+
+    for (int i = 0; i < n; i++) {
+        cout << "\nBarang ke-" << i + 1 << endl;
+
+        cout << "Nama barang: ";
+        cin >> nama[i];
+
+        cout << "Harga barang: ";
+        cin >> harga[i];
+
+        cout << "Jumlah beli: ";
+        cin >> jumlah[i];
+
+        subtotal[i] = harga[i] * jumlah[i];
+        total += subtotal[i];
+    }
+
+    cout << "\n===== STRUK PEMBELIAN =====\n";
+
+    for (int i = 0; i < n; i++) {
+        cout << nama[i] << " = " << subtotal[i] << endl;
+    }
+
+    cout << "Total pembelian: " << total << endl;
+
+    cout << "Uang pembayaran: ";
+    cin >> bayar;
+
+    if (bayar >= total) {
+        kembalian = bayar - total;
+        cout << "Kembalian: " << kembalian << endl;
+    } else {
+        cout << "Uang kurang: " << total - bayar << endl;
+    }
+
+    return 0;
+}
