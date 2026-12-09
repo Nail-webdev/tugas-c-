@@ -1,0 +1,38 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    float nilai[5];
+    float total = 0;
+    float rata;
+
+    for (int i = 0; i < 5; i++) {
+        cout << "Masukkan nilai ke-" << i + 1 << ": ";
+        cin >> nilai[i];
+
+        total += nilai[i];
+    }
+
+    rata = total / 5;
+
+    cout << "\nTotal nilai: " << total;
+    cout << "\nRata-rata: " << rata;
+
+    if (rata >= 80) {
+        cout << "\nPredikat A";
+    } else if (rata >= 70) {
+        cout << "\nPredikat B";
+    } else if (rata >= 60) {
+        cout << "\nPredikat C";
+    } else {
+        cout << "\nPredikat D";
+    }
+
+    if (rata >= 60) {
+        cout << "\nStatus: LULUS";
+    } else {
+        cout << "\nStatus: TIDAK LULUS";
+    }
+
+    return 0;
+}
